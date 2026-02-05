@@ -77,3 +77,7 @@ if __name__=="__main__":
     window=TodoList()
     window.show()
     sys.exit(app.exec())
+    """
+todo:feris checvla roca acher marks, bug:feri icvleba magram mxolod sxva itemze gadasvlisas.
+
+    """
