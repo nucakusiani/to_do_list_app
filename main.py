@@ -6,6 +6,7 @@ import sys
 from PyQt6.QtWidgets import(
 QPushButton, QWidget, QLineEdit, QMessageBox, QListWidget, QApplication, QVBoxLayout, QHBoxLayout
 )
+from PyQt6.QtGui import QTextCharFormat, QColor
 
 class TodoList(QWidget):
     def __init__(self):
@@ -48,20 +49,27 @@ class TodoList(QWidget):
            else: 
                 QMessageBox.warning(self, "warning", "enter task to add")
     def dellTask(self):
-          selected=self.inputList.currentrow()
+          selected=self.inputList.currentRow()
           if selected>=0:
             self.inputList.takeItem(selected)
           else:
               QMessageBox.warning(self, "warning", "select a task to delete")
     def markTask(self):
           selected=self.inputList.currentItem() 
-          if selected:
-            taskText=selected.text()
-          if not taskText.startswith("✔"):
-               selected.setText(taskText + "✔")
-          else:
-               QMessageBox.warning(self, "warning", "select item u mf")
-        
+          """problema:roca vacher marks mushaobs
+            strikethrough da check mark,  
+          feri  icvleba mxolod sxva itemze gadasvlisas"""
+          if not selected:
+              QMessageBox.warning(self, "Warning", "Select an item")
+              return
+          taskText = selected.text()
+          if not taskText.endswith(" ✔"):
+              selected.setText(taskText + " ✔")
+          font = selected.font()
+          font.setStrikeOut(True)
+          selected.setFont(font)
+          selected.setForeground(QColor("black"))
+          self.inputList.viewport().update()
 
 
 if __name__=="__main__":
